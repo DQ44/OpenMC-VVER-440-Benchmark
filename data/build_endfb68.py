@@ -23,6 +23,7 @@ MODEL = [(1, 1), (1, 2), (5, 10), (5, 11), (6, 0), (8, 16), (8, 17),
 STEEL = [(24, 50), (24, 52), (24, 53), (24, 54),
          (28, 58), (28, 60), (28, 61), (28, 62), (28, 64), (25, 55),
          (14, 28), (14, 29), (14, 30), (22, 0), (15, 31)]
+HF = [(72, a) for a in (174, 176, 177, 178, 179, 180)]            # cladding impurity
 TEMPS = [293.6, 500.0, 543.15, 600.0, 900.0, 1200.0]   # K; 543.15 K = benchmark
 MAT_H_IN_H2O = 1
 
@@ -105,7 +106,7 @@ def main():
         raise SystemExit(f'Missing from ENDF/B-VI.8 (Z, A): {missing}')
     print('Steel nuclides not available:', [za for za in STEEL if za not in found])
     tsl = mats[12, MAT_H_IN_H2O][0]
-    todo = [za for za in MODEL + STEEL if za in found]
+    todo = [za for za in MODEL + HF + STEEL if za in found]
     for za in todo:
         print('source', za, found[za][0].name, found[za][1])
     failed = []
